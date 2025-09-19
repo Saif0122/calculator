@@ -40,12 +40,9 @@ calculator/
 
 ▶️ How to Run
 
+Live Link: https://calculator.vercel.app
+
 Clone this repository:
-
-git clone: https://github.com/your-username/calculator.git
-
-Liv Link: 
-
 
 Open the project folder.
 
