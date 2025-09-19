@@ -40,7 +40,7 @@ calculator/
 
 ▶️ How to Run
 
-Live Link: https://calculator.vercel.app
+Live Link: (https://calculator96.vercel.app)
 
 Clone this repository:
 
