@@ -1,0 +1,287 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #170238 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.calculator {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border-radius: 25px;
+  padding: 30px;
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  max-width: 400px;
+  width: 100%;
+  animation: slideIn 0.8s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(50px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.display {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 15px;
+  padding: 25px 20px;
+  margin-bottom: 25px;
+  text-align: right;
+  position: relative;
+  overflow: hidden;
+}
+
+.display::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.display.flash::before {
+  left: 100%;
+}
+
+.previous-operand {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1rem;
+  min-height: 1.2rem;
+  word-wrap: break-word;
+  word-break: break-all;
+}
+
+.current-operand {
+  color: white;
+  font-size: 2.5rem;
+  font-weight: 300;
+  min-height: 3rem;
+  word-wrap: break-word;
+  word-break: break-all;
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+button {
+  border: none;
+  outline: none;
+  border-radius: 15px;
+  font-size: 1.2rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+button::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s;
+}
+
+button:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-number {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.2),
+    rgba(255, 255, 255, 0.1)
+  );
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-number:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.3),
+    rgba(255, 255, 255, 0.2)
+  );
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-operator {
+  background: linear-gradient(145deg, #ff6b6b, #ee5a52);
+  color: white;
+  font-weight: 600;
+}
+
+.btn-operator:hover {
+  background: linear-gradient(145deg, #ff5252, #e53935);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(255, 107, 107, 0.4);
+}
+
+.btn-equals {
+  background: linear-gradient(145deg, #4ecdc4, #44a08d);
+  color: white;
+  font-weight: 600;
+}
+
+.btn-equals:hover {
+  background: linear-gradient(145deg, #26d0ce, #2bb3aa);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(78, 205, 196, 0.4);
+}
+
+.btn-clear {
+  background: linear-gradient(145deg, #ffa726, #ff9800);
+  color: white;
+  font-weight: 600;
+}
+
+.btn-clear:hover {
+  background: linear-gradient(145deg, #ff9800, #f57c00);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(255, 167, 38, 0.4);
+}
+
+.btn-delete {
+  background: linear-gradient(145deg, #ef5350, #e53935);
+  color: white;
+  font-weight: 600;
+}
+
+.btn-delete:hover {
+  background: linear-gradient(145deg, #e53935, #d32f2f);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(239, 83, 80, 0.4);
+}
+
+.span-two {
+  grid-column: span 2;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .calculator {
+    padding: 20px;
+    margin: 10px;
+  }
+
+  .current-operand {
+    font-size: 2rem;
+  }
+
+  .previous-operand {
+    font-size: 0.9rem;
+  }
+
+  button {
+    min-height: 60px;
+    font-size: 1.1rem;
+  }
+
+  .buttons {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .calculator {
+    padding: 15px;
+  }
+
+  .current-operand {
+    font-size: 1.8rem;
+  }
+
+  button {
+    min-height: 55px;
+    font-size: 1rem;
+  }
+
+  .buttons {
+    gap: 10px;
+  }
+}
+
+/* Animation for button press */
+@keyframes buttonPress {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.button-pressed {
+  animation: buttonPress 0.1s ease-in-out;
+}
+
+/* Error state */
+.error {
+  color: #ff6b6b !important;
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
